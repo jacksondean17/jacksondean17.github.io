@@ -25,6 +25,8 @@ There are no tests or linters. To check a change, build or serve the site and lo
 ## Architecture
 
 - **The theme is the `minima` gem, not local files.** The repo has no `_layouts/`, `_includes/`, or `_sass/`. To change a layout or a partial, copy that file from the installed minima 2.5.1 gem (`bundle info --path minima`) to the same relative path in this repo; the local copy then overrides the gem's. Styling for individual pages is currently done with inline `<style>` blocks.
+- **Homepage:** `index.html` is a standalone dark page with `layout: null`, so it does not use minima's header, footer, or CSS, and it repeats the `seo`, `feed_meta`, and analytics tags itself. The hero is a canvas that shades the signature outline in `_data/silhouette.json` like brushed aluminium, lit by the cursor (or phone tilt). The tagline is the `tagline` key in its front matter; the project list below the hero is generated from `site.posts`.
+- **Dark palette for the other pages:** `assets/main.scss` overrides minima's colour variables and then imports the theme. Delete that file to get stock minima colours back.
 - **Navigation:** `header_pages` in `_config.yml` sets which pages appear in the header, and right now that is only `about.markdown`. A new page only shows up in the nav if you add it to that list.
 - **Site variables:** `_config.yml` defines a custom `site.portrait_url` key that pages read through Liquid. The resume was deliberately removed from the site; don't add it back.
 - **Config keys that do nothing:** `minima.skin` is a minima 3.x setting, and nothing reads `substack_username`. Neither has any effect under minima 2.5.1.

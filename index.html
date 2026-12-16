@@ -1,0 +1,380 @@
+---
+layout: null
+tagline: "Mechanical engineer and programmer. I build robots, keyboards, and whatever else won't leave me alone."
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+{% seo %}
+{% feed_meta %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+{%- if jekyll.environment == 'production' and site.google_analytics -%}
+  {%- include google-analytics.html -%}
+{%- endif %}
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#0b0c0f;--fg:#e9edf1;--mute:#7c868f;--rule:rgba(233,237,241,.16)}
+  html{background:var(--bg);scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Instrument Sans",ui-sans-serif,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);color:var(--fg);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* ---- hero: the signature, cut from satin aluminium ---- */
+  .hero{
+    position:relative;min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:30px 20px;overflow:hidden;
+  }
+  #stage{width:min(90vw,760px,84svh);aspect-ratio:1.618;position:relative}
+  #foil{width:100%;height:100%;display:block}
+
+  .meta{text-align:center;margin-top:clamp(8px,3vh,26px);opacity:0;animation:rise 1s .35s ease forwards}
+  @keyframes rise{to{opacity:1}}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:300;margin:0;
+     font-size:clamp(22px,2.6vw,30px);letter-spacing:.01em}
+  .tag{margin:8px auto 0;color:var(--mute);font-size:14px;line-height:1.5;max-width:44ch}
+  nav{margin-top:20px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:14px}
+  nav a{padding-bottom:2px;border-bottom:1px solid var(--rule)}
+  nav a:hover{border-bottom-color:currentColor}
+
+  .chip{appearance:none;border:1px solid var(--rule);background:transparent;color:var(--mute);
+    font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;cursor:pointer;
+    border-radius:2px;min-height:34px}
+  .chip:hover{color:var(--fg);border-color:currentColor}
+  .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  #tilt{display:none;position:absolute;left:14px;bottom:14px}
+  #hint{position:absolute;bottom:22px;right:16px;color:var(--mute);font-size:10px;
+    letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .6s ease;
+    font-family:ui-monospace,Menlo,monospace;pointer-events:none}
+  #hint.show{opacity:.75}
+
+  /* ---- projects ---- */
+  .work{max-width:720px;margin:0 auto;padding:clamp(48px,10vh,96px) 24px 40px}
+  .work h2{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--mute);font-weight:400;margin:0 0 6px}
+  .work ol{list-style:none;margin:0;padding:0}
+  .work li{border-top:1px solid var(--rule)}
+  .work li a{display:grid;grid-template-columns:64px 1fr;gap:4px 16px;padding:22px 0}
+  .work time{color:var(--mute);font:12px/1.9 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}
+  .work h3{font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:22px;line-height:1.25;margin:0}
+  .work p{grid-column:2;margin:0;color:var(--mute);font-size:14.5px;line-height:1.55;transition:color .2s ease}
+  .work li a:hover p,.work li a:focus-visible p{color:var(--fg)}
+  .work li a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+  footer{width:calc(100% - 48px);max-width:672px;margin:0 auto;padding:24px 0 48px;display:flex;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
+  footer a:hover{color:var(--fg)}
+
+  :focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meta{animation:none;opacity:1}}
+  @media (max-width:480px){.work li a{grid-template-columns:1fr}.work p{grid-column:1}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div id="stage"><canvas id="foil" role="img" aria-label="Jackson Dean's signature"></canvas></div>
+
+  <div class="meta">
+    <h1>{{ site.title }}</h1>
+    <p class="tag">{{ page.tagline }}</p>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+      <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
+      <a href="mailto:{{ site.email }}">Email</a>
+    </nav>
+  </div>
+
+  <button class="chip" id="tilt" aria-pressed="false">Tilt</button>
+  <div id="hint">tilt your phone</div>
+</header>
+
+<main class="work" id="projects">
+  <h2>Projects</h2>
+  <ol>
+    {%- for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y" }}</time>
+        <h3>{{ post.title | escape }}</h3>
+        <p>{{ post.exerpt | escape }}</p>
+      </a>
+    </li>
+    {%- endfor %}
+  </ol>
+</main>
+
+<footer>
+  <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
+  <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // Signature outline, in a 1000 x 618 box centred on the origin (_data/silhouette.json)
+  const SIL = {{ site.data.silhouette | jsonify }};
+
+  const cvs = document.getElementById('foil');
+  const ctx = cvs.getContext('2d');
+  const stage = document.getElementById('stage');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Surface finish, 0-100 each
+  const P = { satin:58, sheen:80, micro:34, chroma:74, motion:80, spread:34 };
+
+  let W=0,H=0,DPR=1,shape=null,sc=1,cx=0,cy=0;
+
+  // The sheet is flat, so the shading field is smooth and low frequency:
+  // computed small and scaled up. Roughness is added at full res afterwards.
+  const GW = 170;
+  let GH = 105;
+  const lit = document.createElement('canvas');
+  const lctx = lit.getContext('2d');
+  let img = null;
+
+  const HUE = new Float32Array(360*3);
+  (function(){
+    // Sunset sky as a lookup table: index 0 is the zenith, 359 the horizon.
+    const SKY = [
+      [0.10,0.28,0.62],   // deep blue
+      [0.16,0.46,0.72],   // teal blue
+      [0.55,0.58,0.76],   // dusty lavender
+      [1.00,0.72,0.55],   // peach
+      [1.00,0.50,0.16],   // orange
+      [0.86,0.24,0.10]    // ember
+    ];
+    for(let h=0;h<360;h++){
+      const u=h/359*(SKY.length-1);
+      const i=Math.min(SKY.length-2, u|0), f=u-i, a=SKY[i], b=SKY[i+1];
+      for(let c=0;c<3;c++) HUE[h*3+c]=a[c]+(b[c]-a[c])*f;
+    }
+  })();
+
+  function buildShape(){
+    sc = Math.min(W*0.92/1000, H*0.92/618);
+    cx = W/2; cy = H/2;
+    const p=new Path2D();
+    for(const poly of SIL){
+      p.moveTo(cx+poly[0][0]*sc, cy+poly[0][1]*sc);
+      for(let i=1;i<poly.length;i++) p.lineTo(cx+poly[i][0]*sc, cy+poly[i][1]*sc);
+      p.closePath();
+    }
+    shape=p;
+  }
+
+  // micro-roughness: sub-pixel facets, static, applied at full resolution
+  let microPat=null;
+  function buildMicro(){
+    const n=180, off=document.createElement('canvas');
+    off.width=off.height=n;
+    const c=off.getContext('2d'), im=c.createImageData(n,n);
+    for(let i=0;i<n*n;i++){
+      // two-scale: mostly fine, a few brighter facets that catch light
+      let v = 128 + (Math.random()-0.5)*54;
+      if(Math.random() < 0.012) v += 46;
+      im.data[i*4]=v; im.data[i*4+1]=v; im.data[i*4+2]=v; im.data[i*4+3]=255;
+    }
+    c.putImageData(im,0,0);
+    microPat = ctx.createPattern(off,'repeat');
+  }
+
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=stage.clientWidth; H=stage.clientHeight;
+    if(!W || !H) return;
+    cvs.width=Math.round(W*DPR); cvs.height=Math.round(H*DPR);
+    cvs.style.width=W+'px'; cvs.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    GH=Math.max(50,Math.round(GW*H/W));
+    lit.width=GW; lit.height=GH;
+    img=lctx.createImageData(GW,GH);
+    buildShape(); buildMicro();
+  }
+  window.addEventListener('resize', resize);
+
+  // --- light direction comes from pointer and/or device tilt, summed
+  let ptrX=0, ptrY=0, tgtX=0, tgtY=0;      // pointer contribution
+  let tiltX=0, tiltY=0, tTiltX=0, tTiltY=0; // orientation contribution
+  let lx=0, ly=0, speed=0, lastX=null, lastY=null;
+
+  window.addEventListener('pointermove', function(e){
+    // pointer position in sheet units (centre 0, top/bottom edges at -1/+1),
+    // so the highlight sits right under the cursor
+    const r=stage.getBoundingClientRect(), half=r.height/2 || 1;
+    tgtX=(e.clientX-(r.left+r.width/2))/half;
+    tgtY=(e.clientY-(r.top+half))/half;
+    tgtX = tgtX<-2.4?-2.4:(tgtX>2.4?2.4:tgtX);
+    tgtY = tgtY<-1.6?-1.6:(tgtY>1.6?1.6:tgtY);
+    if(lastX!==null) speed=Math.min(1, speed + Math.hypot(e.clientX-lastX,e.clientY-lastY)/90);
+    lastX=e.clientX; lastY=e.clientY;
+  }, {passive:true});
+
+  let baseOri=null, tiltOn=false, lastB=null, lastG=null;
+  function onOrient(e){
+    if(e.beta===null || e.beta===undefined) return;
+    if(!baseOri) baseOri={b:e.beta, g:e.gamma};
+    const RANGE=32;                       // degrees of tilt for full sweep
+    let db=(e.beta-baseOri.b)/RANGE, dg=(e.gamma-baseOri.g)/RANGE;
+    tTiltX = dg<-1?-1:(dg>1?1:dg);
+    tTiltY = db<-1?-1:(db>1?1:db);
+    if(lastB!==null) speed=Math.min(1, speed + (Math.abs(e.beta-lastB)+Math.abs(e.gamma-lastG))/18);
+    lastB=e.beta; lastG=e.gamma;
+  }
+
+  const tiltBtn=document.getElementById('tilt');
+  const hint=document.getElementById('hint');
+  const needsPerm = typeof DeviceOrientationEvent!=='undefined' &&
+                    typeof DeviceOrientationEvent.requestPermission==='function';
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  const hasOri = 'DeviceOrientationEvent' in window;
+  if(hasOri && coarse){                  // touch devices only; desktop uses the cursor
+    tiltBtn.style.display='inline-block';
+    setTimeout(function(){ if(!tiltOn) hint.classList.add('show'); }, 1400);
+    setTimeout(function(){ hint.classList.remove('show'); }, 7000);
+  }
+  tiltBtn.addEventListener('click', async function(){
+    if(tiltOn){ baseOri=null; return; }          // tapping again re-centres
+    if(needsPerm){
+      try{
+        const res = await DeviceOrientationEvent.requestPermission();
+        if(res!=='granted'){ tiltBtn.textContent='No tilt'; return; }
+      }catch(err){ tiltBtn.textContent='No tilt'; return; }
+    }
+    window.addEventListener('deviceorientation', onOrient, {passive:true});
+    tiltOn=true;
+    tiltBtn.setAttribute('aria-pressed','true');
+    hint.classList.remove('show');
+  });
+
+  function shade(t){
+    const rough = 1 - P.satin/100;
+    const eTight = 8 + rough*70;          // the two lobes that make satin
+    const eBroad = 2 + rough*6;
+    const sheen = P.sheen/100;
+    // colour is always present and deepens while the light is moving
+    const chroma = (P.chroma/100)*(0.55 + 0.45*speed*(P.motion/100));
+    // the sky slides with the light and breathes slowly on its own
+    const roll = 0.5 + ly*0.24 + lx*0.06 + Math.sin(t*0.35)*0.04;
+    const camD = 0.4 + (P.spread/100)*2.6; // viewer distance: sets highlight size
+    const base = 0.36;
+
+    // directional light, driven by cursor and tilt together
+    let Lx=lx, Ly=ly, Lz=camD;        // aimed so the highlight lands at (lx, ly)
+    const Ln=1/Math.hypot(Lx,Ly,Lz); Lx*=Ln; Ly*=Ln; Lz*=Ln;
+
+    const aspect = W/H;
+    const d=img.data;
+    let i=0;
+    for(let y=0;y<GH;y++){
+      const py=(y/(GH-1)*2-1);
+      for(let x=0;x<GW;x++,i++){
+        const pxp=(x/(GW-1)*2-1)*aspect;
+        // local viewer: this is what sweeps the highlight across a flat sheet
+        let vx=-pxp, vy=-py, vz=camD;
+        const vn=1/Math.sqrt(vx*vx+vy*vy+vz*vz); vx*=vn; vy*=vn; vz*=vn;
+        let hx=Lx+vx, hy=Ly+vy, hz=Lz+vz;
+        const hn=1/Math.sqrt(hx*hx+hy*hy+hz*hz); hx*=hn; hy*=hn; hz*=hn;
+        // surface normal is (0,0,1) everywhere, so N·H is just hz
+        const nh = hz<0?0:hz;
+        const spec = Math.pow(nh,eTight)*0.62 + Math.pow(nh,eBroad)*0.30;
+        const fres = Math.pow(1-vz, 3)*0.10;
+        let lum = base + Lz*0.12 + spec*sheen + fres;
+        if(lum<0.03) lum=0.03; else if(lum>1) lum=1;
+
+        let r=lum,g=lum,b=lum;
+        if(chroma>0){
+          // blue at the top of the sheet, ember at the bottom
+          let sky=roll + py*0.42 + pxp*0.05 - hy*0.25;
+          sky = sky<0?0:(sky>1?1:sky);
+          const hi=((sky*359)|0)*3;
+          const w=chroma*(0.8 + spec*0.5);
+          r=lum*(1-w)+HUE[hi]  *lum*1.3*w;
+          g=lum*(1-w)+HUE[hi+1]*lum*1.3*w;
+          b=lum*(1-w)+HUE[hi+2]*lum*1.3*w;
+        }
+        const o=i*4;
+        d[o]  = r>1?255:r*255;
+        d[o+1]= g>1?255:g*255;
+        d[o+2]= b>1?255:b*255;
+        d[o+3]= 255;
+      }
+    }
+    lctx.putImageData(img,0,0);
+  }
+
+  let visible=true, running=false;
+
+  function draw(now){
+    if(!visible || !shape){ running=false; return; }
+    const t=now/1000;
+    ptrX+=(tgtX-ptrX)*0.09; ptrY+=(tgtY-ptrY)*0.09;
+    tiltX+=(tTiltX-tiltX)*0.08; tiltY+=(tTiltY-tiltY)*0.08;
+    lx = ptrX + tiltX*1.6; ly = ptrY + tiltY;
+    lx = lx<-2.4?-2.4:(lx>2.4?2.4:lx);
+    ly = ly<-1.6?-1.6:(ly>1.6?1.6:ly);
+    speed *= reduce ? 0 : 0.955;
+
+    shade(reduce ? 0 : t);
+
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,cvs.width,cvs.height);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1;
+
+    ctx.save();
+    ctx.shadowColor='rgba(0,0,0,.55)';
+    ctx.shadowBlur=10; ctx.shadowOffsetY=3;
+    ctx.fillStyle='#0b0c0f';
+    ctx.fill(shape);
+    ctx.restore();
+
+    ctx.save();
+    ctx.clip(shape);
+    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+    ctx.drawImage(lit,0,0,W,H);
+    if(P.micro>0 && microPat){
+      ctx.globalCompositeOperation='overlay';
+      ctx.globalAlpha=P.micro/100*0.30;
+      ctx.fillStyle=microPat; ctx.fillRect(0,0,W,H);
+    }
+    ctx.restore();
+
+    ctx.globalCompositeOperation='source-over';
+    ctx.globalAlpha=0.20;
+    ctx.lineWidth=1;
+    ctx.strokeStyle='rgba(214,230,244,.6)';
+    ctx.stroke(shape);
+    ctx.globalAlpha=1;
+
+    requestAnimationFrame(draw);
+  }
+  function start(){ if(!running && visible){ running=true; requestAnimationFrame(draw); } }
+
+  // stop shading once the hero has scrolled out of view
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      visible = entries[0].isIntersecting;
+      start();
+    }).observe(stage);
+  }
+
+  resize();
+  start();
+})();
+</script>
+</body>
+</html>

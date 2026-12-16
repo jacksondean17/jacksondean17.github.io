@@ -1,0 +1,27 @@
+---
+# Dark palette for the minima theme (about page, posts), matching the homepage.
+---
+
+$background-color: #0b0c0f;
+$text-color:       #e9edf1;
+$brand-color:      #9dbbd8;
+$grey-color:       #7c868f;
+$grey-color-light: #2a2e35;
+$grey-color-dark:  #c5ccd3;
+
+@import "minima";
+
+// minima hard-codes light backgrounds for code
+pre,
+code {
+  background-color: #14171c;
+  border-color: $grey-color-light;
+}
+
+.highlight {
+  background: #14171c;
+}
+
+a:visited {
+  color: darken($brand-color, 12%);
+}
