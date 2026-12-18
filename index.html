@@ -43,8 +43,15 @@ tagline: "Mechanical engineer and programmer. I build robots, keyboards, and wha
      font-size:clamp(22px,2.6vw,30px);letter-spacing:.01em}
   .tag{margin:8px auto 0;color:var(--mute);font-size:14px;line-height:1.5;max-width:44ch}
   nav{margin-top:20px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:14px}
-  nav a{padding-bottom:2px;border-bottom:1px solid var(--rule)}
-  nav a:hover{border-bottom-color:currentColor}
+  nav a,nav button{padding:0 0 2px;border:0;border-bottom:1px solid var(--rule)}
+  nav a:hover,nav button:hover{border-bottom-color:currentColor}
+  nav button{appearance:none;background:none;color:inherit;font:inherit;cursor:pointer;border-radius:0}
+
+  #toast{position:fixed;left:50%;bottom:28px;z-index:10;transform:translate(-50%,8px);
+    padding:10px 16px;border:1px solid var(--rule);border-radius:2px;
+    background:#14171c;color:var(--fg);font-size:13px;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
 
   .chip{appearance:none;border:1px solid var(--rule);background:transparent;color:var(--mute);
     font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -93,13 +100,15 @@ tagline: "Mechanical engineer and programmer. I build robots, keyboards, and wha
       <a href="{{ '/about/' | relative_url }}">About</a>
       <a href="https://github.com/{{ site.github_username }}">GitHub</a>
       <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
-      <a href="mailto:{{ site.email }}">Email</a>
+      <button type="button" id="copy-email" data-email="{{ site.email }}">Email</button>
     </nav>
   </div>
 
   <button class="chip" id="tilt" aria-pressed="false">Tilt</button>
   <div id="hint">tilt your phone</div>
 </header>
+
+<div id="toast" role="status" aria-live="polite"></div>
 
 <main class="work" id="projects">
   <h2>Projects</h2>
@@ -120,6 +129,39 @@ tagline: "Mechanical engineer and programmer. I build robots, keyboards, and wha
   <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
   <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
 </footer>
+
+<script>
+// Email: copy the address and confirm with a short-lived toast
+(function(){
+  "use strict";
+  const btn=document.getElementById('copy-email'), toast=document.getElementById('toast');
+  let timer=null;
+  function say(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+  function legacyCopy(text){
+    const ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    let ok=false;
+    try{ ok=document.execCommand('copy'); }catch(err){}
+    ta.remove();
+    return ok;
+  }
+  btn.addEventListener('click', async function(){
+    const email=btn.dataset.email;
+    let ok=false;
+    try{ await navigator.clipboard.writeText(email); ok=true; }
+    catch(err){ ok=legacyCopy(email); }
+    // if the browser refuses to copy, at least show the address
+    say(ok ? 'Email copied to clipboard' : email);
+  });
+})();
+</script>
 
 <script>
 (function(){
