@@ -1,0 +1,205 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+{% seo %}
+{% feed_meta %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+{%- if jekyll.environment == 'production' and site.google_analytics -%}
+  {%- include google-analytics.html -%}
+{%- endif %}
+<style>
+  *{box-sizing:border-box}
+  :root{--bg:#0b0c0f;--fg:#e9edf1;--mute:#7c868f;--rule:rgba(233,237,241,.16)}
+  html{background:var(--bg)}
+  body{
+    margin:0;
+    font-family:"Instrument Sans",ui-sans-serif,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);color:var(--fg);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px}
+
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+    padding-top:28px;padding-bottom:28px;font-size:14px}
+  .top .home{font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:20px}
+  .top nav{display:flex;gap:22px;flex-wrap:wrap}
+  .top nav a{padding-bottom:2px;border-bottom:1px solid var(--rule)}
+  .top nav a:hover{border-bottom-color:currentColor}
+
+  .intro{display:flex;align-items:center;gap:24px;padding-top:clamp(24px,6vh,56px);padding-bottom:clamp(40px,9vh,80px)}
+  .intro img{width:96px;height:96px;object-fit:cover;border-radius:2px;display:block;flex:none}
+  .label{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--mute);font-weight:400;margin:0 0 8px}
+  h1{font-family:"Fraunces",Georgia,serif;font-weight:300;margin:0;
+    font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:.005em}
+
+  /* ---- prose ---- */
+  .prose{max-width:620px}
+  .prose p{margin:0 0 1.15em;font-size:17px;line-height:1.65}
+  .prose a{text-decoration:underline;text-decoration-color:var(--mute);text-decoration-thickness:1px;text-underline-offset:4px}
+  .prose a:hover,.prose a:focus-visible{text-decoration-color:currentColor}
+  .prose a.peek{text-decoration-style:dotted}
+  .prose a.peek:hover,.prose a.peek:focus-visible{text-decoration-style:solid}
+
+  #toast{position:fixed;left:50%;bottom:28px;z-index:30;transform:translate(-50%,8px);
+    padding:10px 16px;border:1px solid var(--rule);border-radius:2px;
+    background:#14171c;color:var(--fg);font-size:13px;white-space:nowrap;
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---- preview card (hover / keyboard focus) ---- */
+  #card{position:fixed;z-index:20;left:0;top:0;width:320px;max-width:calc(100vw - 24px);
+    border:1px solid var(--rule);border-radius:3px;background:#14171c;overflow:hidden;
+    box-shadow:0 12px 32px rgba(0,0,0,.55);pointer-events:none;
+    opacity:0;visibility:hidden;transform:translateY(4px);
+    transition:opacity .15s ease,transform .15s ease,visibility .15s}
+  #card.show{opacity:1;visibility:visible;transform:none}
+  #card img{display:block;width:100%;height:240px;object-fit:cover;background:#0f1115}
+  #card p,#box p{margin:0;padding:10px 14px 12px;font-size:13.5px;line-height:1.5}
+  #card p b,#box p b{display:block;font-weight:500}
+  #card p span,#box p span{color:var(--mute)}
+  .noimg img{display:none!important}
+
+  /* ---- tap box (touch, or a click) ---- */
+  #box{padding:0;border:1px solid var(--rule);border-radius:3px;background:#14171c;color:var(--fg);
+    width:min(92vw,560px);max-height:88vh;max-height:88svh;overflow:auto}
+  #box::backdrop{background:rgba(5,6,8,.78)}
+  #box img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#0f1115}
+
+  footer.wrap{margin-top:clamp(56px,12vh,112px);padding-top:24px;padding-bottom:48px;display:flex;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
+  footer a:hover{color:var(--fg)}
+
+  :focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+  @media (prefers-reduced-motion:reduce){#card{transition:none;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="home" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav>
+    <a href="{{ '/#projects' | relative_url }}">Projects</a>
+    <a href="{{ '/assets/other/resume.pdf' | relative_url }}">Resume</a>
+    <a href="https://github.com/{{ site.github_username }}">GitHub</a>
+    <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <img src="{{ site.portrait_url | relative_url }}" alt="Portrait of Jackson Dean" width="96" height="96">
+    <div>
+      <p class="label">About</p>
+      <h1>{{ site.title }}</h1>
+    </div>
+  </div>
+
+  <div class="prose">
+{{ content }}
+  </div>
+</main>
+
+<div id="card" role="tooltip" aria-hidden="true"><img alt=""><p><b></b><span></span></p></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="box" aria-label="Picture"><img alt=""><p><b></b><span></span></p></dialog>
+
+<footer class="wrap">
+  <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</span>
+  <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+</footer>
+
+<script>
+// Picture links (class "peek"): a card on hover or keyboard focus, a dismissable box on tap or click
+(function(){
+  "use strict";
+  const card=document.getElementById('card'), box=document.getElementById('box');
+  const peeks=Array.prototype.slice.call(document.querySelectorAll('.peek'));
+  let timer=null, current=null;
+
+  function fill(el,a){
+    const img=el.querySelector('img');
+    el.classList.remove('noimg');
+    img.onerror=function(){ el.classList.add('noimg'); };   // no picture yet: caption only
+    img.src=a.href; img.alt=a.textContent;
+    img.style.objectPosition=(el===card && a.dataset.focus) || '';
+    el.querySelector('b').textContent=a.textContent;
+    el.querySelector('span').textContent=a.dataset.caption||'';
+  }
+
+  function place(a){
+    // under the link, or above it when there is no room below; kept inside the viewport
+    const r=a.getBoundingClientRect(), w=card.offsetWidth, h=card.offsetHeight, M=12;
+    let x=Math.max(M,Math.min(window.innerWidth-w-M,r.left));
+    let y=r.bottom+10;
+    if(y+h>window.innerHeight-M && r.top-10-h>=M) y=r.top-10-h;
+    card.style.left=x+'px'; card.style.top=y+'px';
+  }
+  function show(a){
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      current=a; fill(card,a); place(a);
+      card.querySelector('img').onload=function(){ if(current===a) place(a); };
+      card.classList.add('show');
+    }, current ? 0 : 180);
+  }
+  function hide(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){ current=null; card.classList.remove('show'); },80);
+  }
+
+  for(const a of peeks){
+    // only a real mouse hovers; touch goes straight to the box
+    a.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') show(a); });
+    a.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') hide(); });
+    a.addEventListener('focus',function(){ if(a.matches(':focus-visible')) show(a); });
+    a.addEventListener('blur',hide);
+    a.addEventListener('click',function(e){
+      if(!box.showModal) return;             // very old browsers just follow the link to the picture
+      e.preventDefault();
+      clearTimeout(timer); current=null; card.classList.remove('show');
+      fill(box,a); box.showModal();
+    });
+  }
+  // a tap or click anywhere outside the box closes it (Esc works too)
+  box.addEventListener('click',function(e){
+    const r=box.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) box.close();
+  });
+  window.addEventListener('scroll',function(){ if(current) place(current); },{passive:true});
+})();
+</script>
+
+<script>
+// Email links (class "copy-email"): copy the address and confirm with a toast, as on the homepage
+(function(){
+  "use strict";
+  const toast=document.getElementById('toast');
+  let timer=null;
+  function say(msg){
+    toast.textContent=msg; toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){ toast.classList.remove('show'); },2400);
+  }
+  for(const a of document.querySelectorAll('a.copy-email')){
+    a.addEventListener('click',async function(e){
+      const email=a.getAttribute('href').replace(/^mailto:/,'');
+      if(!navigator.clipboard) return;       // no clipboard access: let the mailto link work
+      e.preventDefault();
+      try{ await navigator.clipboard.writeText(email); say('Copied '+email); }
+      catch(err){ say(email); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
