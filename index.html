@@ -1,6 +1,5 @@
 ---
 layout: null
-tagline: "Mechanical engineer and programmer. I build robots, keyboards, and whatever else won't leave me alone."
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -41,7 +40,6 @@ tagline: "Mechanical engineer and programmer. I build robots, keyboards, and wha
   @keyframes rise{to{opacity:1}}
   h1{font-family:"Fraunces",Georgia,serif;font-weight:300;margin:0;
      font-size:clamp(22px,2.6vw,30px);letter-spacing:.01em}
-  .tag{margin:8px auto 0;color:var(--mute);font-size:14px;line-height:1.5;max-width:44ch}
   nav{margin-top:20px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:14px}
   nav a,nav button{padding:0 0 2px;border:0;border-bottom:1px solid var(--rule)}
   nav a:hover,nav button:hover{border-bottom-color:currentColor}
@@ -103,7 +101,6 @@ tagline: "Mechanical engineer and programmer. I build robots, keyboards, and wha
 
   <div class="meta">
     <h1>{{ site.title }}</h1>
-    <p class="tag">{{ page.tagline }}</p>
     <nav>
       <a href="#projects">Projects</a>
       <a href="{{ '/about/' | relative_url }}">About</a>
